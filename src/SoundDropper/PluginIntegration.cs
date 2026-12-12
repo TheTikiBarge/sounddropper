@@ -9,16 +9,18 @@ namespace SoundDropper;
 /// and opt into a capability by implementing its interface here (<c>IVariableProvider</c>,
 /// <c>IEventProvider</c>, <c>IConfigFlowProvider</c>, and so on).
 /// </summary>
-public sealed class PluginIntegration : IPluginIntegration
+public sealed class PluginIntegration : IPluginIntegration, IDisposable
 {
 	private readonly ILogger _logger;
+	private readonly SoundEngine _engine;
 
 	// Built by DI, so anything the container knows can be taken here: IHttpClientFactory, IOptions<T>,
 	// PluginMetadata, IPluginCatalogNotifier.
 	public PluginIntegration(ILogger logger)
 	{
 		_logger = logger.ForContext<PluginIntegration>();
-		Actions = [new LogMessageAction(logger)];
+		_engine = new SoundEngine(logger);
+		Actions = [new PlaySoundAction(_engine), new LoopSoundAction(_engine), new StopAllAction(_engine)];
 	}
 
 	public IReadOnlyList<IActionDefinition> Actions { get; }
@@ -33,5 +35,11 @@ public sealed class PluginIntegration : IPluginIntegration
 		return Task.CompletedTask;
 	}
 
-	public Task ShutdownAsync() => Task.CompletedTask;
+	public void Dispose() => _engine.Dispose();
+
+	public Task ShutdownAsync()
+	{
+		_engine.StopAll();
+		return Task.CompletedTask;
+	}
 }
