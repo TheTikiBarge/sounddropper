@@ -19,7 +19,7 @@
     "name": "labtopiafarms"
   },
   "license": "MIT",
-  "repository": "https://github.com/tikitock/sounddropper",
+  "repository": "https://github.com/TheTikiBarge/sounddropper",
   "compatibility": {
     "macroDeck": ">=3.0.0-0"
   }
