@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.macro-deck.app/plugin-manifest-v1.schema.json",
+  "manifestVersion": 1,
+  "id": "com.labtopiafarms.sounddropper",
+  "name": "SoundDropper",
+  "version": "1.0.0",
+  "description": "Linux soundboard for Macro Deck 3. Play once, loop toggle and stop all, linked straight to your own audio files, with sounds that overlap.",
+  "icon": "Assets/icon.svg",
+  "entrypoints": {
+    "linux-x64": {
+      "executable": "runtimes/linux-x64/SoundDropper.dll",
+      "runtime": {
+        "kind": "FrameworkDependent",
+        "dotnetVersion": "10.0"
+      }
+    }
+  },
+  "publisher": {
+    "name": "labtopiafarms"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/tikitock/sounddropper",
+  "compatibility": {
+    "macroDeck": ">=3.0.0-0"
+  }
+}
