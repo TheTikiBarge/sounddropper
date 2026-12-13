@@ -1,5 +1,6 @@
 using MacroDeck.Sdk;
 using MacroDeck.Sdk.Actions;
+using MacroDeck.Sdk.ConfigFlow;
 using Serilog;
 
 namespace SoundDropper;
@@ -9,7 +10,7 @@ namespace SoundDropper;
 /// and opt into a capability by implementing its interface here (<c>IVariableProvider</c>,
 /// <c>IEventProvider</c>, <c>IConfigFlowProvider</c>, and so on).
 /// </summary>
-public sealed class PluginIntegration : IPluginIntegration, IDisposable
+public sealed class PluginIntegration : IPluginIntegration, IConfigFlowProvider, IDisposable
 {
 	private readonly ILogger _logger;
 	private readonly SoundEngine _engine;
@@ -29,11 +30,19 @@ public sealed class PluginIntegration : IPluginIntegration, IDisposable
 	/// Runs once the session is established, and again after a non-resume reconnect or a configuration
 	/// change, so it has to be safe to run repeatedly against an already-initialized process.
 	/// </summary>
-	public Task InitializeAsync(IIntegrationContext context)
+	public async Task InitializeAsync(IIntegrationContext context)
 	{
-		_logger.Information("Initialized.");
-		return Task.CompletedTask;
+		var entries = await context.Config.GetEntriesAsync();
+		var output = entries.Count > 0
+			? await context.Config.GetStringAsync(entries[0].Id, AudioOutput.ConfigKey)
+			: null;
+		_engine.Output = string.IsNullOrWhiteSpace(output) ? AudioOutput.Default : output;
+		_logger.Information("Initialized. Output: {Output}", _engine.Output);
 	}
+
+	public IConfigFlow CreateConfigFlow() => new OutputConfigFlow();
+
+	public bool AllowsMultipleConfigurations => false;
 
 	public void Dispose() => _engine.Dispose();
 

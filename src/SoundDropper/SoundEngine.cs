@@ -15,7 +15,10 @@ public sealed class SoundEngine : IDisposable
 	private readonly ILogger _logger;
 	private readonly object _gate = new();
 	private readonly Dictionary<string, Process> _loops = new(StringComparer.Ordinal);
-	private readonly HashSet<Process> _shots = [];
+	private readonly Dictionary<Process, string> _shots = [];
+
+	/// <summary>Where the next sound plays: see <see cref="AudioOutput"/>.</summary>
+	public string Output { get; set; } = AudioOutput.Default;
 
 	public SoundEngine(ILogger logger) => _logger = logger.ForContext<SoundEngine>();
 
@@ -40,7 +43,7 @@ public sealed class SoundEngine : IDisposable
 		var process = Start(path, volume, loop: false);
 		lock (_gate)
 		{
-			_shots.Add(process);
+			_shots.Add(process, path);
 		}
 
 		process.Exited += (_, _) =>
@@ -59,6 +62,15 @@ public sealed class SoundEngine : IDisposable
 			{
 				_shots.Remove(process);
 			}
+		}
+	}
+
+	/// <summary>True while at least one play-once copy of this file is still sounding.</summary>
+	public bool IsPlaying(string path)
+	{
+		lock (_gate)
+		{
+			return _shots.Any(shot => shot.Value == path && !shot.Key.HasExited);
 		}
 	}
 
@@ -109,7 +121,7 @@ public sealed class SoundEngine : IDisposable
 			}
 
 			_loops.Clear();
-			foreach (var shot in _shots.ToArray())
+			foreach (var shot in _shots.Keys.ToArray())
 			{
 				Kill(shot);
 			}
@@ -140,6 +152,8 @@ public sealed class SoundEngine : IDisposable
 		}
 
 		info.ArgumentList.Add(path);
+		AudioOutput.CleanEnvironment(info);
+		AudioOutput.Route(info, Output, _logger);
 		var process = Process.Start(info) ?? throw new InvalidOperationException("The audio player did not start.");
 		_logger.Information("Started {File} (loop: {Loop}, pid {Pid})", Path.GetFileName(path), loop, process.Id);
 		return process;

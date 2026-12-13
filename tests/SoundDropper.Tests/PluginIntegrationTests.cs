@@ -112,6 +112,32 @@ public sealed class PluginIntegrationTests
 	}
 
 	[Test]
+	public async Task Play_sound_reports_on_only_while_it_plays()
+	{
+		Assume.That(SoundEngine.PlayerInstalled(), "ffplay is not installed here");
+		var file = MakeSilentWav();
+		try
+		{
+			await using var harness = CreateHarness();
+			await harness.InitializeIntegrationsAsync();
+			var parameters = new Dictionary<string, object?> { ["file"] = file, ["volume"] = 0 };
+
+			async Task<string?> StateAsync() => (await harness.Actions.GetActionStateAsync("play-sound", parameters))
+				.Data!.Value.GetProperty("activeStateId").GetString();
+
+			Assert.That(await StateAsync(), Is.EqualTo("off"));
+			await harness.Actions.ExecuteAsync("play-sound", parameters);
+			Assert.That(await StateAsync(), Is.EqualTo("on"));
+			await harness.Actions.ExecuteAsync("stop-all", new Dictionary<string, object?>());
+			Assert.That(await StateAsync(), Is.EqualTo("off"));
+		}
+		finally
+		{
+			File.Delete(file);
+		}
+	}
+
+	[Test]
 	public async Task Loop_sound_turns_on_and_off_and_stop_all_ends_it()
 	{
 		Assume.That(SoundEngine.PlayerInstalled(), "ffplay is not installed here");

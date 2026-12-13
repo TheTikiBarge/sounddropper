@@ -60,8 +60,14 @@ internal static class SoundParameters
 }
 
 /// <summary>Plays one file instantly. It ends and closes on its own and never cuts off other sounds.</summary>
-public sealed class PlaySoundAction(SoundEngine engine) : IActionDefinition
+public sealed class PlaySoundAction(SoundEngine engine) : IActionDefinition, IStateProviderActionDefinition
 {
+	private static readonly IReadOnlyList<ActionStateDefinition> States =
+	[
+		new("off", MacroDeckStrings.States.Off()),
+		new("on", MacroDeckStrings.States.On()),
+	];
+
 	public string Id => "play-sound";
 
 	public LocalizedText Name => Strings.Actions.PlaySound.Name();
@@ -76,7 +82,19 @@ public sealed class PlaySoundAction(SoundEngine engine) : IActionDefinition
 
 	public MacroDeckPlatform Platforms => MacroDeckPlatform.All;
 
+	public TimeSpan StatePollInterval => TimeSpan.FromMilliseconds(500);
+
 	public IActionExecutor CreateExecutor() => new Executor(engine);
+
+	public Task<ActionStateSnapshot?> GetActionStateAsync(
+		IReadOnlyDictionary<string, object?> parameters,
+		CancellationToken cancellationToken)
+	{
+		var path = SoundParameters.ReadPath(parameters);
+		return Task.FromResult<ActionStateSnapshot?>(path is null
+			? null
+			: new ActionStateSnapshot(States, engine.IsPlaying(path) ? "on" : "off"));
+	}
 
 	private sealed class Executor(SoundEngine engine) : IActionExecutor
 	{

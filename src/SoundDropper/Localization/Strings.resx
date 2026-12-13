@@ -49,4 +49,19 @@
   <data name="Errors.PlayerMissing" xml:space="preserve">
     <value>The audio player ffplay is not installed. Install ffmpeg.</value>
   </data>
+  <data name="ConfigFlow.Output.Title" xml:space="preserve">
+    <value>Audio output</value>
+  </data>
+  <data name="ConfigFlow.Output.Description" xml:space="preserve">
+    <value>Where every SoundDropper sound plays: a playback device, or the inputs of a running application such as a DAW. Start that application before opening this list.</value>
+  </data>
+  <data name="ConfigFlow.Output.Label" xml:space="preserve">
+    <value>Output</value>
+  </data>
+  <data name="ConfigFlow.Output.Default" xml:space="preserve">
+    <value>System default (playback)</value>
+  </data>
+  <data name="ConfigFlow.Output.Missing" xml:space="preserve">
+    <value>Choose an output.</value>
+  </data>
 </root>

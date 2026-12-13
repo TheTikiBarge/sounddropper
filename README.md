@@ -568,3 +568,7 @@ the manifest's `license` field only. If you chose something else, replace `LICEN
 - [`testing-plugins.md`](https://github.com/Macro-Deck-App/Macro-Deck-3/blob/main/docs/plugin-development/testing-plugins.md) - the test harness, the fakes and the manual clock
 - [`conformance.md`](https://github.com/Macro-Deck-App/Macro-Deck-3/blob/main/docs/plugin-development/conformance.md) - the conformance suite and its check ids
 - [`analyzers.md`](https://github.com/Macro-Deck-App/Macro-Deck-3/blob/main/docs/plugin-development/analyzers.md) - the compile-time diagnostics
+
+## Audio output
+
+Linux only, and needs PipeWire (`pw-link`, `pactl`) and `ffplay`. Add the SoundDropper configuration in Macro Deck to choose where sounds play: the system default, a playback device, or a stereo pair of inputs on a running application such as a DAW. Start that application before opening the list. If it is not running when a button is pressed, the sound plays on the default device.
