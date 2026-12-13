@@ -3,7 +3,7 @@
   "manifestVersion": 1,
   "id": "com.labtopiafarms.sounddropper",
   "name": "SoundDropper",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Linux soundboard for Macro Deck 3. Play once, loop toggle and stop all, linked straight to your own audio files, with sounds that overlap.",
   "icon": "Assets/icon.png",
   "entrypoints": {
@@ -19,6 +19,12 @@
     "name": "Labtopia Farms"
   },
   "license": "MIT",
+  "ai": {
+    "interaction": false,
+    "generatedContent": false,
+    "generatedAssets": true,
+    "services": []
+  },
   "repository": "https://github.com/TheTikiBarge/sounddropper",
   "compatibility": {
     "macroDeck": ">=3.0.0-0"
