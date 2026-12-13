@@ -5,7 +5,7 @@
   "name": "SoundDropper",
   "version": "1.2.0",
   "description": "Linux soundboard for Macro Deck 3. Play once, loop toggle and stop all, linked straight to your own audio files, with sounds that overlap.",
-  "icon": "Assets/icon.svg",
+  "icon": "Assets/icon.png",
   "entrypoints": {
     "linux-x64": {
       "executable": "runtimes/linux-x64/SoundDropper.dll",

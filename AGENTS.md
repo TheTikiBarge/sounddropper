@@ -29,7 +29,7 @@ src/SoundDropper/
   PluginIntegration.cs   the integration: lifecycle and capability opt-ins
   LogMessageAction.cs    the example action, localized end to end
   Localization/Strings.resx   default-culture strings; Strings.<tag>.resx per language
-  Assets/icon.svg        the icon the manifest declares
+  Assets/icon.png        the icon the manifest declares
   Properties/launchSettings.json   the single real-host debug profile
 tests/SoundDropper.Tests/
   PluginIntegrationTests.cs   the plugin builds, the action runs, the catalog is wired
@@ -78,7 +78,7 @@ one change:
    `AssemblyName` and `RootNamespace` are pinned: the first names the executable, so change it together
    with the `entrypoints` paths - never one without the other, or `macrodeck-plugin build` fails with
    `entrypoint-missing`; the second is where the generated `Strings` class lives.
-3. Replace `Assets/icon.svg`. The manifest's `icon` path is the single source of truth and the host
+3. Replace `Assets/icon.png`. The manifest's `icon` path is the single source of truth and the host
    reads that file directly - there is no icon code to change.
 4. Replace `LogMessageAction` with the plugin's real first action, and its keys in
    `Localization/Strings.resx` with real ones.
