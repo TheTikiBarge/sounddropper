@@ -3,7 +3,7 @@
   "manifestVersion": 1,
   "id": "com.labtopiafarms.sounddropper",
   "name": "SoundDropper",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Linux soundboard for Macro Deck 3. Play once, loop toggle and stop all, linked straight to your own audio files, with sounds that overlap.",
   "icon": "Assets/icon.png",
   "entrypoints": {
